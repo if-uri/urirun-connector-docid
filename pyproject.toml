@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urirun-connector-docid"
+version = "0.1.0"
+description = "Document identity & deduplication connector for ifuri and urirun"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "if-uri" }]
+dependencies = ["urirun>=0.4.14", "docid>=0.1.12"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pillow>=10"]
+
+[project.urls]
+Homepage = "https://connect.ifuri.com/connectors/docid"
+Repository = "https://github.com/if-uri/urirun-connector-docid"
+
+[project.scripts]
+urirun-docid = "urirun_connector_docid.core:main"
+
+[project.entry-points."urirun.bindings"]
+docid = "urirun_connector_docid.core:urirun_bindings"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["urirun_connector_docid*"]
+
+[tool.setuptools.package-data]
+urirun_connector_docid = ["connector.manifest.json"]

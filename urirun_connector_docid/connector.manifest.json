@@ -1,0 +1,58 @@
+{
+  "id": "docid",
+  "name": "Document identity & dedup",
+  "uriSchemes": [
+    "docid"
+  ],
+  "status": "available",
+  "category": "Documents",
+  "summary": "Identify scanned receipts/invoices by OCR-stable transaction tokens and a perceptual hash so re-scans deduplicate and a better scan supersedes a worse one.",
+  "description": "Provides docid:// routes that turn a scanned document into a stable identity even when OCR drifts between captures. transaction_fingerprint extracts distinctive, OCR-stable tokens (receipt/invoice number, authorization code, transaction time, card suffix) while ignoring terminal-constant tokens (POS ID/MID/AID); a difference hash (dHash) corroborates visually. evaluate() decides whether an incoming scan is new, a duplicate of an archived document, or should supersede a less-complete earlier scan. Designed to run after ocr:// / smartcrop:// and before archiving, so the same physical receipt photographed several times collapses onto one document instead of filling the archive with near-duplicates.",
+  "version": "0.1.0",
+  "publisher": {
+    "name": "if-uri",
+    "url": "https://ifuri.com",
+    "github": "https://github.com/if-uri"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "document",
+    "receipt",
+    "invoice",
+    "deduplication",
+    "fingerprint",
+    "perceptual-hash",
+    "dhash",
+    "docid",
+    "ocr",
+    "identity"
+  ],
+  "routes": [
+    "docid://host/document/query/identify",
+    "docid://host/document/query/evaluate",
+    "docid://host/document/query/reconcile"
+  ],
+  "payloadOptions": {
+    "text": "OCR text of the document; used to extract the transaction fingerprint.",
+    "image": "Path to the cropped document image; used for the perceptual hash and docid.",
+    "metadata": "Extracted metadata (type/date/contractor/amount) used for completeness scoring.",
+    "candidate": "On evaluate: the incoming scan's identity {docId, sourceSha256, textSha256, fingerprint, dhash, metadata}.",
+    "documents": "On evaluate: known documents to match against, each carrying the same identity keys."
+  },
+  "requires": {
+    "python": [
+      "urirun",
+      "pillow"
+    ],
+    "optional": [
+      "docid"
+    ]
+  },
+  "install": {
+    "pip": "urirun-connector-docid",
+    "local": "pip install -e ~/github/if-uri/urirun-connector-docid"
+  },
+  "adapterKinds": [
+    "local-function"
+  ]
+}
