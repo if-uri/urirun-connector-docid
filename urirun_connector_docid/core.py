@@ -45,8 +45,10 @@ from docid.dedup import (
 )
 import urirun
 
+from . import _urirun_compat
+
 CONNECTOR_ID = "docid"
-conn = urirun.connector(CONNECTOR_ID, scheme="docid", target="host", meta={"label": "Document identity & dedup"})
+conn = _urirun_compat.connector(CONNECTOR_ID, scheme="docid", target="host", meta={"label": "Document identity & dedup"})
 
 
 @conn.handler("document/query/identify", isolated=True,
@@ -84,6 +86,25 @@ def reconcile_route(documents: list | None = None) -> dict[str, Any]:
     """Group already-archived documents that are visually the same physical doc."""
     groups = reconcile(documents or [])
     return urirun.ok(connector=CONNECTOR_ID, groups=groups, groupCount=len(groups))
+
+@conn.handler("docid://host/doctor/query/report", isolated=True, meta={"label": "Connector readiness report"})
+def doctor() -> dict[str, Any]:
+    """Return a safe, read-only connector readiness report for CI smoke tests."""
+    return {
+        "ok": True,
+        "connector": CONNECTOR_ID,
+        "version": _connector_version(),
+        "status": "ready",
+    }
+
+
+def _connector_version() -> str:
+    try:
+        from importlib.metadata import version
+
+        return version("urirun-connector-docid")
+    except Exception:
+        return "0.1.0"
 
 
 def connector_manifest() -> dict[str, Any]:
