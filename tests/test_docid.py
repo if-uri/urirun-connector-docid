@@ -25,7 +25,8 @@ from urirun_connector_docid import (
 ROUTE_IDENTIFY = "docid://host/document/query/identify"
 ROUTE_EVALUATE = "docid://host/document/query/evaluate"
 ROUTE_RECONCILE = "docid://host/document/query/reconcile"
-ALL_ROUTES = {ROUTE_IDENTIFY, ROUTE_EVALUATE, ROUTE_RECONCILE}
+ROUTE_DOCTOR = "docid://host/doctor/query/report"
+ALL_ROUTES = {ROUTE_IDENTIFY, ROUTE_EVALUATE, ROUTE_RECONCILE, ROUTE_DOCTOR}
 
 _RECEIPT_TOKENS = "\n".join([
     "Polskie ePlatnosci",

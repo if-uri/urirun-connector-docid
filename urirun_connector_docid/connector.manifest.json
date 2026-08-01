@@ -28,8 +28,9 @@
     "identity"
   ],
   "routes": [
-    "docid://host/document/query/identify",
+    "docid://host/doctor/query/report",
     "docid://host/document/query/evaluate",
+    "docid://host/document/query/identify",
     "docid://host/document/query/reconcile"
   ],
   "payloadOptions": {
